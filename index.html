@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dionccle.sa - Portal Educacional</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: white;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #020617;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    .menu button {
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .menu button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      overflow: auto;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      background: rgba(255,255,255,0.08);
+    }
+
+    h2 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .counter {
+      font-size: 26px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #0ea5e9;
+      color: white;
+      font-weight: bold;
+    }
+
+    .progress {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #0ea5e9;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #020617;
+      margin-top: 20px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .development {
+      color: #ffcc00;
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">dionccle.sa</div>
+    <div class="menu">
+      <button onclick="trocar('dashboard')">🏠 Painel</button>
+      <button onclick="trocar('educacional')">📚 Educacional</button>
+      <button onclick="trocar('organizacao')">🗂️ Organização</button>
+      <button onclick="trocar('ia')">🤖 Inteligência</button>
+      <button onclick="trocar('biblioteca')">📖 Biblioteca</button>
+      <button onclick="trocar('extra')">🚀 Área Pessoal</button>
+      <button onclick="trocar('institucional')">👤 Institucional</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="development">⚠️ Em Desenvolvimento — Conteúdo sujeito a alterações.</div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="section active">
+      <h2>Painel Inteligente do Ano</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Data Atual</h3>
+          <div class="counter" id="dataHoje"></div>
+        </div>
+        <div class="card">
+          <h3>Dia do Ano</h3>
+          <div class="counter" id="diaAno"></div>
+        </div>
+        <div class="card">
+          <h3>Dias Restantes</h3>
+          <div class="counter" id="diasRestantes"></div>
+        </div>
+        <div class="card">
+          <h3>Progresso do Ano</h3>
+          <div class="progress"><div class="bar" id="barraAno"></div></div>
+        </div>
+        <div class="card">
+          <h3>Dias Letivos Estimados</h3>
+          <div class="counter" id="diasLetivos"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCACIONAL -->
+    <div id="educacional" class="section">
+      <h2>Área Educacional</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Matérias</h3>
+          <select>
+            <option>Língua Portuguesa</option>
+            <option>Artes</option>
+            <option>Matemática</option>
+            <option>Física</option>
+            <option>Química</option>
+            <option>Biologia</option>
+            <option>Geografia</option>
+          </select>
+        </div>
+        <div class="card">
+          <h3>Professores</h3>
+          <select>
+            <option>Demerson</option>
+            <option>Raphaela</option>
+            <option>Ana Paula</option>
+            <option>Alessandra</option>
+            <option>Amanda</option>
+            <option>Juliana</option>
+          </select>
+        </div>
+        <div class="card">
+          <h3>Horários</h3>
+          <select>
+            <option>A definir</option>
+          </select>
+        </div>
+        <div class="card">
+          <h3>Notas</h3>
+          <select>
+            <option>1º Bimestre</option>
+            <option>2º Bimestre</option>
+            <option>3º Bimestre</option>
+            <option>4º Bimestre</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORGANIZAÇÃO -->
+    <div id="organizacao" class="section">
+      <h2>Organização</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Metas</h3>
+          <select>
+            <option>Semana</option>
+            <option>Mês</option>
+          </select>
+        </div>
+        <div class="card">
+          <h3>Tarefas</h3>
+          <select>
+            <option>Pendentes</option>
+            <option>Concluídas</option>
+          </select>
+        </div>
+        <div class="card">
+          <h3>Cronômetro</h3>
+          <button onclick="start()">Iniciar</button>
+          <button onclick="stop()">Parar</button>
+          <div class="counter" id="tempo">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IA -->
+    <div id="ia" class="section">
+      <h2>IA Integrada</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Explicar Matéria</h3>
+        </div>
+        <div class="card">
+          <h3>Gerar Resumo</h3>
+        </div>
+        <div class="card">
+          <h3>Gerar Ideias</h3>
+        </div>
+        <div class="card">
+          <h3>Criar Imagens</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIBLIOTECA -->
+    <div id="biblioteca" class="section">
+      <h2>Biblioteca Digital</h2>
+      <div class="grid">
+        <div class="card"><h3>Livros PDF</h3></div>
+        <div class="card"><h3>Apostilas</h3></div>
+        <div class="card"><h3>História</h3></div>
+      </div>
+    </div>
+
+    <!-- EXTRA -->
+    <div id="extra" class="section">
+      <h2>Área Pessoal</h2>
+      <div class="grid">
+        <div class="card"><h3>Jogos</h3></div>
+        <div class="card"><h3>Finanças</h3></div>
+        <div class="card"><h3>Plataformas</h3></div>
+        <div class="card"><h3>Criatividade</h3></div>
+      </div>
+    </div>
+
+    <!-- INSTITUCIONAL -->
+    <div id="institucional" class="section">
+      <h2>Informações Institucionais</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Desenvolvedor</h3>
+          <p><b>Nome:</b> Dionclei Soares Santos</p>
+          <p><b>Profissão:</b> Dev Web</p>
+          <p>Criação de Sites & Aplicações</p>
+        </div>
+        <div class="card">
+          <h3>Registro</h3>
+          <p><b>CNPJ:</b> 60.152.167/0001-08</p>
+        </div>
+        <div class="card">
+          <h3>Endereço</h3>
+          <p>Jardim Chapadão</p>
+          <p>Campinas - SP</p>
+          <p>Apto 32 - Bloco 2</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Sistema em desenvolvimento. Todos os direitos reservados &copy; 2026
+  </footer>
+
+  <script>
+    function trocar(sec) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(sec).classList.add('active');
+    }
+
+    let hoje = new Date("2026-02-26");
+    let inicio = new Date("2026-01-01");
+    let fim = new Date("2026-12-31");
+
+    let diaAno = Math.floor((hoje - inicio) / (1000 * 60 * 60 * 24)) + 1;
+    let totalAno = 365;
+    let restantes = totalAno - diaAno;
+    let progresso = (diaAno / totalAno) * 100;
+
+    document.getElementById("dataHoje").innerText = hoje.toLocaleDateString('pt-BR');
+    document.getElementById("diaAno").innerText = diaAno + "º dia do ano";
+    document.getElementById("diasRestantes").innerText = restantes + " dias restantes";
+    document.getElementById("barraAno").style.width = progresso + "%";
+    document.getElementById("diasLetivos").innerText = Math.floor(restantes * 0.55) + " dias letivos restantes";
+
+    let tempo = 0, rodando = false, inter;
+
+    function start() {
+      if (!rodando) {
+        rodando = true;
+        inter = setInterval(() => {
+          tempo++;
+          document.getElementById("tempo").innerText = tempo;
+        }, 1000);
+      }
+    }
+
+    function stop() {
+      rodando = false;
+      clearInterval(inter);
+    }
+  </script>
+</body>
+</html>
